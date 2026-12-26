@@ -1,0 +1,83 @@
+html,body{height:100%;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body,canvas,#home,#arena{height:100dvh}
+body{touch-action:none}dialog,#home{touch-action:pan-y}
+#arena{position:fixed;inset:0;pointer-events:none;color:#fff;--accent:#fdd798;--gutter:max(18px,env(safe-area-inset-left),env(safe-area-inset-right))}
+#arena button{touch-action:manipulation;pointer-events:auto}
+#arena .tools{position:absolute;top:0;width:100%;padding:max(17px,env(safe-area-inset-top)) var(--gutter) 42px;display:flex;gap:9px;align-items:center;background:linear-gradient(#020614a8,transparent)}
+#arena .tools .round{background:#060a18b0;backdrop-filter:blur(9px);width:44px;height:44px;flex:none}
+#stageName{margin-right:auto;letter-spacing:.15em;text-shadow:0 1px 7px #050817;font-weight:700;font-size:12px;text-transform:uppercase}
+#dock{position:absolute;bottom:0;left:0;width:100%;text-align:center;padding:46px 12px max(18px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#040712ba 29%,#040712f5 100%);transition:opacity .22s}
+#rack{margin:auto;display:flex;width:min(100%,470px);align-items:center;justify-content:space-between;gap:2px}
+#rack button{display:flex;flex-direction:column;gap:8px;min-width:0;min-height:78px;flex:1;font-size:clamp(11px,3.1vw,14px);font-weight:600;letter-spacing:-.01em;color:#dce1ea;text-shadow:0 1px 4px #000;background:none}
+#rack .glyph{display:grid;place-items:center;width:clamp(42px,13.6vw,60px);aspect-ratio:1;border-radius:50%;background:#080e1f;background:radial-gradient(circle,color-mix(in srgb,var(--t) 24%,#10121e),#060719 72%);border:1px solid #ffffff50;box-shadow:inset 0 0 9px #0e0f1d;position:relative;transition:transform .2s}
+#rack .glyph svg{width:79%;height:79%;color:var(--t);stroke-width:1.5;filter:drop-shadow(0 0 4px var(--t))}
+#rack button[aria-pressed=true]{color:var(--t)}
+#rack button[aria-pressed=true] .glyph{border-color:var(--t);box-shadow:0 0 16px color-mix(in srgb,var(--t) 43%,transparent);transform:translateY(-3px)}
+#rack button[aria-pressed=true] .glyph:after{content:"";position:absolute;inset:-5px;border:2px solid var(--t);border-radius:50%}
+#bar{display:flex;gap:10px;margin:15px auto 0;max-width:440px}
+#bar button{min-height:50px;font-size:15px;line-height:1.1;border-radius:12px;flex:1;padding:4px;background:#131829dd;border:1px solid #ffffff42}
+#bar #go{background:var(--accent);color:#070c19;font-weight:750;flex:1.6;border:none;max-width:340px;margin:auto}
+#bar #go svg{width:18px}
+#hint{font-size:14px;line-height:1.4;max-width:500px;margin:0 auto 20px;text-shadow:0 1px 3px #000,0 0 12px #000;letter-spacing:.01em;text-wrap:balance}
+#arena[data-busy=true] #dock{opacity:0;visibility:hidden}
+#arena[data-busy=true] #dock button{pointer-events:none}
+#arena[data-busy=true] .tools{background:none}
+#arena[data-busy=true] .tools #exit{opacity:.55}
+#arena[data-busy=true] .tools button:not(#exit),#arena[data-busy=true] #stageName{visibility:hidden}
+#arena[data-signs=true] #rack button .glyph{width:42px}
+#arena[data-signs=true] #rack button{min-height:65px}
+#arena[data-signs=true] #swap{flex:0 1 220px;margin:auto}
+#arena[data-signs=true] #dock{padding-top:35px}
+#arena[data-signs=true][data-active=true] #rack{display:none}
+#hint:empty{display:none}
+#lesson{padding-bottom:2px}
+#lesson>p{font-size:15px}
+#lesson small{display:block}
+dialog h2{font-size:clamp(25px,6.5vw,32px)}
+dialog .entry{padding:12px 0}
+dialog .entry em{display:block;margin:2px 0 0}
+#home footer{justify-content:flex-start;gap:26px}
+#home footer small{margin-left:auto}
+#practice{padding-left:26px;border-left:1px solid #ffffff44;min-height:30px}
+#practice svg{width:19px;fill:none;stroke:currentColor}
+@media(max-width:700px),(max-aspect-ratio:9/10){
+ #home footer{justify-content:center;gap:18px;bottom:max(3%,env(safe-area-inset-bottom))}
+ #home footer small{display:none}
+ #practice{padding-left:18px}
+ #home footer .preview{font-size:14px}
+ #home .tag{font-size:clamp(13px,3.85vw,17px)}
+ #arena .tools{gap:7px}
+ #stageName{font-size:11px}
+}
+@media(max-width:370px){
+ #stageName{font-size:0}
+ #home footer .preview{font-size:12px}
+ #rack button{font-size:10.5px}
+ #bar button{font-size:13px;gap:5px}
+ #bar button svg{width:17px}
+ .entry{grid-template-columns:32px 1fr;column-gap:8px}
+ .entry>svg{width:32px}
+}
+@media(max-height:640px){
+ #dock{padding-top:22px;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+ #hint{margin-bottom:12px}
+ #bar{margin-top:8px}
+ #rack button{min-height:65px}
+ #rack .glyph{width:43px}
+}
+@media(orientation:landscape) and (max-height:560px) and (min-width:540px){
+ #dock{display:grid;align-items:center;grid-template-columns:55% 42%;gap:0 3%;padding:20px var(--gutter) max(10px,env(safe-area-inset-bottom))}
+ #hint{grid-column:1/-1;margin:0 auto 10px;font-size:13px}
+ #rack button{font-size:11px;gap:5px;min-height:61px}
+ #rack .glyph{width:41px}
+ #bar{margin:0;width:100%;gap:6px}
+ #bar button{font-size:13px;min-height:44px;gap:3px}
+ #bar button svg{display:none}
+ #arena[data-signs=true][data-active=true] #bar{grid-column:1/-1}
+ #arena .tools{padding-top:max(9px,env(safe-area-inset-top))}
+ #arena .tools .round{width:38px;height:38px}
+}
+@media(prefers-reduced-motion:reduce){#arena *{transition:none!important}}
+
+#arena[data-clear=true] #dock,#arena[data-clear=true] #stageName,#arena[data-clear=true] #flip,#arena[data-clear=true] #volume{visibility:hidden}
+#arena[data-clear=true] .tools{background:none;opacity:.55}
